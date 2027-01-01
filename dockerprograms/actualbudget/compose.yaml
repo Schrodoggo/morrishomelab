@@ -1,7 +1,7 @@
 services:
-  actual:
-    image: actualbudget/actual-server:latest
-    container_name: actual
+  actualbudget:
+    image: actualbudget/actualbudget-server:latest
+    container_name: actualbudget
     restart: unless-stopped
     ports:
       - "5006:5006"
