@@ -1,0 +1,23 @@
+services:
+  unbound:
+    image: klutchell/unbound:latest
+    container_name: unbound
+    restart: unless-stopped
+    networks:
+      dns:
+        ipv4_address: 172.30.0.2
+
+  adguard:
+    image: adguard/adguardhome:latest
+    container_name: adguard
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /home/benmorrist/docker/dns/work:/opt/adguardhome/work
+      - /home/benmorrist/docker/dns/conf:/opt/adguardhome/conf
+
+networks:
+  dns:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
