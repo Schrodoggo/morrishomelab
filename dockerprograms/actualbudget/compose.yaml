@@ -1,6 +1,6 @@
 services:
   actualbudget:
-    image: actualbudget/actualbudget-server:latest
+    image: actualbudget/actual-server:latest
     container_name: actualbudget
     restart: unless-stopped
     ports:
