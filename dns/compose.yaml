@@ -13,8 +13,8 @@ services:
     restart: unless-stopped
     network_mode: host
     volumes:
-      - /home/benmorrist/docker/dns/work:/opt/adguardhome/work
-      - /home/benmorrist/docker/dns/conf:/opt/adguardhome/conf
+      - /opt/appdata/adguard/work:/opt/adguardhome/work
+      - /opt/appdata/adguard/conf:/opt/adguardhome/conf
 
 networks:
   dns:
