@@ -6,4 +6,4 @@ services:
     ports:
       - "3001:3001"
     volumes:
-      - /home/benmorrist/docker/alerts/kuma:/app/data
+      - /opt/appdata/uptime:/app/data
