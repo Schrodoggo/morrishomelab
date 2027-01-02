@@ -1,0 +1,14 @@
+services:
+  jotty:
+    image: ghcr.io/fccview/jotty:latest
+    container_name: jotty
+    user: "1000:1000"
+    restart: unless-stopped
+    ports:
+      - "1122:3000"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - /home/benmorrist/docker/jotty/data:/app/data
+      - /home/benmorrist/docker/jotty/config:/app/config
+      - /home/benmorrist/docker/jotty/cache:/app/.next/cache
