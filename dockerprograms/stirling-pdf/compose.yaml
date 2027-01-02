@@ -1,0 +1,14 @@
+services:
+  stirling-pdf:
+    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest
+    container_name: stirling-pdf
+    restart: unless-stopped
+    mem_limit: 4g
+    ports:
+      - "8084:8080"
+    volumes:
+      - /home/benmorrist/docker/stirling-pdf/configs:/configs
+      - /home/benmorrist/docker/stirling-pdf/logs:/logs
+      - /home/benmorrist/docker/stirling-pdf/customFiles:/customFiles
+      - /home/benmorrist/docker/stirling-pdf/pipeline:/pipeline
+      - /home/benmorrist/docker/stirling-pdf/storage:/storage
