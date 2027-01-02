@@ -5,6 +5,7 @@ services:
         volumes:
             - /home/benmorrist/docker/silverbullet/data:/data
         image: ghcr.io/silverbulletmd/silverbullet
+        container_name: silverbullet
         restart: unless-stopped
         environment:
             - SB_USER=${SB_USER}
