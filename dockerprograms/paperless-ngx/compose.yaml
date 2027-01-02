@@ -1,0 +1,29 @@
+services:
+  broker:
+    image: docker.io/library/redis:8
+    container_name: paperless-redis
+    restart: unless-stopped
+    volumes:
+      - /home/benmorrist/docker/paperless/redis:/data
+
+  webserver:
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    container_name: paperless
+    restart: unless-stopped
+    depends_on:
+      - broker
+    ports:
+      - "8000:8000"
+    environment:
+      PAPERLESS_REDIS: redis://broker:6379
+      PAPERLESS_SECRET_KEY: ${PAPERLESS_SECRET_KEY}
+      PAPERLESS_URL: ${PAPERLESS_URL}
+      PAPERLESS_TIME_ZONE: America/Chicago
+      PAPERLESS_OCR_LANGUAGE: eng
+      USERMAP_UID: 1000
+      USERMAP_GID: 1000
+    volumes:
+      - /home/benmorrist/docker/paperless/data:/usr/src/paperless/data
+      - /home/benmorrist/docker/paperless/media:/usr/src/paperless/media
+      - /home/benmorrist/docker/paperless/export:/usr/src/paperless/export
+      - /home/benmorrist/docker/paperless/consume:/usr/src/paperless/consume
